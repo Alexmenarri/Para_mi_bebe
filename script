@@ -1,0 +1,48 @@
+const canvas = document.getElementById("corazones");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const corazones = [];
+
+class Corazon {
+  constructor(x, y, size, speed) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+    this.speed = speed;
+  }
+  draw() {
+    ctx.fillStyle = "pink";
+    ctx.beginPath();
+    ctx.moveTo(this.x, this.y);
+    ctx.bezierCurveTo(this.x - this.size / 2, this.y - this.size / 2,
+                      this.x - this.size, this.y + this.size / 3,
+                      this.x, this.y + this.size);
+    ctx.bezierCurveTo(this.x + this.size, this.y + this.size / 3,
+                      this.x + this.size / 2, this.y - this.size / 2,
+                      this.x, this.y);
+    ctx.fill();
+  }
+  update() {
+    this.y -= this.speed;
+    if (this.y < -10) this.y = canvas.height + 10;
+    this.draw();
+  }
+}
+
+for (let i = 0; i < 40; i++) {
+  corazones.push(new Corazon(
+    Math.random() * canvas.width,
+    Math.random() * canvas.height,
+    10 + Math.random() * 20,
+    0.5 + Math.random() * 1.5
+  ));
+}
+
+function animar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  corazones.forEach(c => c.update());
+  requestAnimationFrame(animar);
+}
+animar();
